@@ -1,0 +1,6 @@
+decision Bad {
+  a: score(1..0)
+  a: prob
+  b: banana
+  c: choice(x, y, x)
+}
