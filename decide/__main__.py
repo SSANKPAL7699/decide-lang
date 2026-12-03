@@ -3,6 +3,7 @@ import json
 import sys
 
 from decide.checker import check
+from decide.generators.fastapi_app import generate_fastapi
 from decide.generators.json_schema import generate_schemas
 from decide.generators.pydantic_models import generate_pydantic
 from decide.lexer import LexError
@@ -59,6 +60,7 @@ def main() -> None:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--schema", action="store_true", help="print the JSON Schema")
     mode.add_argument("--pydantic", action="store_true", help="print Pydantic models")
+    mode.add_argument("--fastapi", action="store_true", help="print a FastAPI app")
     mode.add_argument("--run", metavar="DECISION", help="run a decision with a model")
     parser.add_argument("--input", action="append", default=[], metavar="KEY=VALUE")
     parser.add_argument("--model", default="llama3.2", help="Ollama model name")
@@ -83,6 +85,8 @@ def main() -> None:
         print(json.dumps(generate_schemas(program), indent=2))
     elif args.pydantic:
         print(generate_pydantic(program), end="")
+    elif args.fastapi:
+        print(generate_fastapi(program), end="")
     elif args.run:
         run_command(program, args)
     else:
