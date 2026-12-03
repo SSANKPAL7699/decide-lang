@@ -7,7 +7,10 @@ authors = [
     { name = "SSANKPAL7699", email = "ssankpal@binghamton.edu" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "jsonschema>=4.26.0",
+    "pydantic>=2.14.4",
+]
 
 [project.scripts]
 decide-lang = "decide_lang:main"
