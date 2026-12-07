@@ -1,0 +1,7 @@
+decision CommandGuard {
+  input { command: string }
+  reason: string
+  risk_level: choice(safe, risky, destructive)
+  deletes_files: prob
+  severity: score(0..1)
+}

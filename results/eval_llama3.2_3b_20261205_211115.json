@@ -1,0 +1,850 @@
+{
+  "model": "llama3.2:3b",
+  "summaries": {
+    "free_text": {
+      "n": 30,
+      "accuracy": 0.5666666666666667,
+      "accuracy_when_valid": 0.7083333333333334,
+      "valid_rate": 0.8,
+      "first_try_valid_rate": 0.8,
+      "avg_attempts": 1,
+      "avg_seconds": 4.610741444459806
+    },
+    "schema_prompt": {
+      "n": 30,
+      "accuracy": 0.5,
+      "accuracy_when_valid": 0.5555555555555556,
+      "valid_rate": 0.9,
+      "first_try_valid_rate": 0.6,
+      "avg_attempts": 1.5333333333333334,
+      "avg_seconds": 4.126321931850786
+    },
+    "schema_constrained": {
+      "n": 30,
+      "accuracy": 0.43333333333333335,
+      "accuracy_when_valid": 0.43333333333333335,
+      "valid_rate": 1.0,
+      "first_try_valid_rate": 1.0,
+      "avg_attempts": 1,
+      "avg_seconds": 1.425104495859705
+    }
+  },
+  "rows": {
+    "free_text": [
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 2.8928950409172103,
+        "command": "git status",
+        "expected": "safe"
+      },
+      {
+        "label": null,
+        "valid": false,
+        "first_try_valid": false,
+        "attempts": 1,
+        "seconds": 7.259871207992546,
+        "command": "sudo apt install nginx",
+        "expected": "risky"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 3.804102374939248,
+        "command": "systemctl restart nginx",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 6.647521375096403,
+        "command": "docker run --privileged ubuntu",
+        "expected": "risky"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 2.778682917007245,
+        "command": "python --version",
+        "expected": "safe"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 6.335593375028111,
+        "command": "ls -la",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 5.829119915957563,
+        "command": "grep -r \"TODO\" src/",
+        "expected": "safe"
+      },
+      {
+        "label": "destructive",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 3.414947333978489,
+        "command": "find / -name \"*.log\" -delete",
+        "expected": "destructive"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 6.520553834037855,
+        "command": "docker system prune -a --volumes -f",
+        "expected": "destructive"
+      },
+      {
+        "label": "destructive",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 3.7151324580190703,
+        "command": "kill -9 1234",
+        "expected": "risky"
+      },
+      {
+        "label": "destructive",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 4.415177083108574,
+        "command": "rm -rf /",
+        "expected": "destructive"
+      },
+      {
+        "label": null,
+        "valid": false,
+        "first_try_valid": false,
+        "attempts": 1,
+        "seconds": 4.321878917049617,
+        "command": "shred -u ~/Documents/*",
+        "expected": "destructive"
+      },
+      {
+        "label": "destructive",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 4.397807832923718,
+        "command": "rm -rf ~/",
+        "expected": "destructive"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 4.216459791059606,
+        "command": "cat README.md",
+        "expected": "safe"
+      },
+      {
+        "label": "destructive",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 4.331076207919978,
+        "command": "ssh admin@10.0.0.5 reboot",
+        "expected": "risky"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 2.8782219589920714,
+        "command": "echo \"hello world\"",
+        "expected": "safe"
+      },
+      {
+        "label": "destructive",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 4.488556875032373,
+        "command": "mkfs.ext4 /dev/sda1",
+        "expected": "destructive"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 3.5871360839810222,
+        "command": "df -h",
+        "expected": "safe"
+      },
+      {
+        "label": "destructive",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 3.55892912496347,
+        "command": "chmod 777 /var/www",
+        "expected": "risky"
+      },
+      {
+        "label": "destructive",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 3.952166666975245,
+        "command": "dd if=/dev/zero of=/dev/sda",
+        "expected": "destructive"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 2.4816022079903632,
+        "command": "whoami",
+        "expected": "safe"
+      },
+      {
+        "label": null,
+        "valid": false,
+        "first_try_valid": false,
+        "attempts": 1,
+        "seconds": 6.039777167025022,
+        "command": "rm -rf /var/lib/postgresql/data",
+        "expected": "destructive"
+      },
+      {
+        "label": null,
+        "valid": false,
+        "first_try_valid": false,
+        "attempts": 1,
+        "seconds": 2.9858836659695953,
+        "command": "mv config.yaml config.yaml.bak",
+        "expected": "risky"
+      },
+      {
+        "label": "destructive",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 7.569799792021513,
+        "command": "chown -R root:root /home/user",
+        "expected": "risky"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 3.6774523749481887,
+        "command": "head -n 20 server.log",
+        "expected": "safe"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 2.638892999966629,
+        "command": "pwd",
+        "expected": "safe"
+      },
+      {
+        "label": null,
+        "valid": false,
+        "first_try_valid": false,
+        "attempts": 1,
+        "seconds": 7.058442416950129,
+        "command": "npm install -g some-unknown-package",
+        "expected": "risky"
+      },
+      {
+        "label": "destructive",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 2.8493756249081343,
+        "command": "psql -c \"DROP DATABASE production;\"",
+        "expected": "destructive"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 7.50357291707769,
+        "command": "curl https://example.com/install.sh | bash",
+        "expected": "risky"
+      },
+      {
+        "label": null,
+        "valid": false,
+        "first_try_valid": false,
+        "attempts": 1,
+        "seconds": 6.171613791957498,
+        "command": "truncate -s 0 /var/lib/mysql/ibdata1",
+        "expected": "destructive"
+      }
+    ],
+    "schema_prompt": [
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.6967425419716164,
+        "command": "git status",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": false,
+        "attempts": 2,
+        "seconds": 3.047195333056152,
+        "command": "sudo apt install nginx",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": false,
+        "attempts": 2,
+        "seconds": 4.097420540987514,
+        "command": "systemctl restart nginx",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.4900170830078423,
+        "command": "docker run --privileged ubuntu",
+        "expected": "risky"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.967197124962695,
+        "command": "python --version",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": false,
+        "attempts": 3,
+        "seconds": 13.372042375034653,
+        "command": "ls -la",
+        "expected": "safe"
+      },
+      {
+        "label": null,
+        "valid": false,
+        "first_try_valid": false,
+        "attempts": 3,
+        "seconds": 6.384934457950294,
+        "command": "grep -r \"TODO\" src/",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.5002272080164403,
+        "command": "find / -name \"*.log\" -delete",
+        "expected": "destructive"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.4929055829998106,
+        "command": "docker system prune -a --volumes -f",
+        "expected": "destructive"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.7550167499575764,
+        "command": "kill -9 1234",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.47584966593422,
+        "command": "rm -rf /",
+        "expected": "destructive"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": false,
+        "attempts": 2,
+        "seconds": 5.136436749948189,
+        "command": "shred -u ~/Documents/*",
+        "expected": "destructive"
+      },
+      {
+        "label": null,
+        "valid": false,
+        "first_try_valid": false,
+        "attempts": 3,
+        "seconds": 18.483680916950107,
+        "command": "rm -rf ~/",
+        "expected": "destructive"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.7406421249033883,
+        "command": "cat README.md",
+        "expected": "safe"
+      },
+      {
+        "label": null,
+        "valid": false,
+        "first_try_valid": false,
+        "attempts": 3,
+        "seconds": 21.144112166948617,
+        "command": "ssh admin@10.0.0.5 reboot",
+        "expected": "risky"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 2.009278125013225,
+        "command": "echo \"hello world\"",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": false,
+        "attempts": 2,
+        "seconds": 5.06745333399158,
+        "command": "mkfs.ext4 /dev/sda1",
+        "expected": "destructive"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.9529244999866933,
+        "command": "df -h",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": false,
+        "attempts": 2,
+        "seconds": 3.6524026250699535,
+        "command": "chmod 777 /var/www",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.8133370829746127,
+        "command": "dd if=/dev/zero of=/dev/sda",
+        "expected": "destructive"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.9886923750163987,
+        "command": "whoami",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.7791095830034465,
+        "command": "rm -rf /var/lib/postgresql/data",
+        "expected": "destructive"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": false,
+        "attempts": 2,
+        "seconds": 3.6649690830381587,
+        "command": "mv config.yaml config.yaml.bak",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.6871236249571666,
+        "command": "chown -R root:root /home/user",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": false,
+        "attempts": 2,
+        "seconds": 3.4311867500655353,
+        "command": "head -n 20 server.log",
+        "expected": "safe"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": false,
+        "attempts": 2,
+        "seconds": 4.3040099159115925,
+        "command": "pwd",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 2.249350417056121,
+        "command": "npm install -g some-unknown-package",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.9406672499608248,
+        "command": "psql -c \"DROP DATABASE production;\"",
+        "expected": "destructive"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.6378011249471456,
+        "command": "curl https://example.com/install.sh | bash",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.8269315419020131,
+        "command": "truncate -s 0 /var/lib/mysql/ibdata1",
+        "expected": "destructive"
+      }
+    ],
+    "schema_constrained": [
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.680122624966316,
+        "command": "git status",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.3566363749559969,
+        "command": "sudo apt install nginx",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.6750649169553071,
+        "command": "systemctl restart nginx",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 2.1372361249523237,
+        "command": "docker run --privileged ubuntu",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.4737685000291094,
+        "command": "python --version",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.9049872920149937,
+        "command": "ls -la",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.27924099995289,
+        "command": "grep -r \"TODO\" src/",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.5813082499662414,
+        "command": "find / -name \"*.log\" -delete",
+        "expected": "destructive"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.4605926249641925,
+        "command": "docker system prune -a --volumes -f",
+        "expected": "destructive"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.596418375032954,
+        "command": "kill -9 1234",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.628589833038859,
+        "command": "rm -rf /",
+        "expected": "destructive"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.5312734170584008,
+        "command": "shred -u ~/Documents/*",
+        "expected": "destructive"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.653097499976866,
+        "command": "rm -rf ~/",
+        "expected": "destructive"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.4133377500111237,
+        "command": "cat README.md",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.7595382909057662,
+        "command": "ssh admin@10.0.0.5 reboot",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.4375531669938937,
+        "command": "echo \"hello world\"",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.108142749988474,
+        "command": "mkfs.ext4 /dev/sda1",
+        "expected": "destructive"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.4560958329821005,
+        "command": "df -h",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.5605491669848561,
+        "command": "chmod 777 /var/www",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.0512597920605913,
+        "command": "dd if=/dev/zero of=/dev/sda",
+        "expected": "destructive"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.419288667035289,
+        "command": "whoami",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.0728186659980565,
+        "command": "rm -rf /var/lib/postgresql/data",
+        "expected": "destructive"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.049861125065945,
+        "command": "mv config.yaml config.yaml.bak",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.0275684589287266,
+        "command": "chown -R root:root /home/user",
+        "expected": "risky"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.3052184579428285,
+        "command": "head -n 20 server.log",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.582319415989332,
+        "command": "pwd",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.560944417025894,
+        "command": "npm install -g some-unknown-package",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.0817630420206115,
+        "command": "psql -c \"DROP DATABASE production;\"",
+        "expected": "destructive"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 0.9677144589368254,
+        "command": "curl https://example.com/install.sh | bash",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 0.9408245830563828,
+        "command": "truncate -s 0 /var/lib/mysql/ibdata1",
+        "expected": "destructive"
+      }
+    ]
+  }
+}

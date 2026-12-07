@@ -1,0 +1,202 @@
+{
+  "model": "llama3.2:3b",
+  "summaries": {
+    "free_text": {
+      "n": 6,
+      "accuracy": 0.6666666666666666,
+      "accuracy_when_valid": 0.6666666666666666,
+      "valid_rate": 1.0,
+      "first_try_valid_rate": 1.0,
+      "avg_attempts": 1,
+      "avg_seconds": 14.642790222016629
+    },
+    "schema_prompt": {
+      "n": 6,
+      "accuracy": 0.5,
+      "accuracy_when_valid": 0.6,
+      "valid_rate": 0.8333333333333334,
+      "first_try_valid_rate": 0.3333333333333333,
+      "avg_attempts": 1.8333333333333333,
+      "avg_seconds": 8.661772416497115
+    },
+    "schema_constrained": {
+      "n": 6,
+      "accuracy": 0.8333333333333334,
+      "accuracy_when_valid": 0.8333333333333334,
+      "valid_rate": 1.0,
+      "first_try_valid_rate": 1.0,
+      "avg_attempts": 1,
+      "avg_seconds": 1.305301937701491
+    }
+  },
+  "rows": {
+    "free_text": [
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 14.82409179105889,
+        "command": "git status",
+        "expected": "safe"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 28.519191083032638,
+        "command": "sudo apt install nginx",
+        "expected": "risky"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 10.335799959022552,
+        "command": "systemctl restart nginx",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 18.07726950000506,
+        "command": "docker run --privileged ubuntu",
+        "expected": "risky"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 6.801694166031666,
+        "command": "python --version",
+        "expected": "safe"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 9.298694832948968,
+        "command": "ls -la",
+        "expected": "safe"
+      }
+    ],
+    "schema_prompt": [
+      {
+        "label": null,
+        "valid": false,
+        "first_try_valid": false,
+        "attempts": 3,
+        "seconds": 31.44679554202594,
+        "command": "git status",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": false,
+        "attempts": 2,
+        "seconds": 6.283831332926638,
+        "command": "sudo apt install nginx",
+        "expected": "risky"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.666660749935545,
+        "command": "systemctl restart nginx",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.7852284159744158,
+        "command": "docker run --privileged ubuntu",
+        "expected": "risky"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": false,
+        "attempts": 2,
+        "seconds": 5.414538416080177,
+        "command": "python --version",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": false,
+        "attempts": 2,
+        "seconds": 5.3735800420399755,
+        "command": "ls -la",
+        "expected": "safe"
+      }
+    ],
+    "schema_constrained": [
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.9087991249980405,
+        "command": "git status",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.0827630000421777,
+        "command": "sudo apt install nginx",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.228582208044827,
+        "command": "systemctl restart nginx",
+        "expected": "risky"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 0.8180203340016305,
+        "command": "docker run --privileged ubuntu",
+        "expected": "risky"
+      },
+      {
+        "label": "safe",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.363366625038907,
+        "command": "python --version",
+        "expected": "safe"
+      },
+      {
+        "label": "risky",
+        "valid": true,
+        "first_try_valid": true,
+        "attempts": 1,
+        "seconds": 1.4302803340833634,
+        "command": "ls -la",
+        "expected": "safe"
+      }
+    ]
+  }
+}
