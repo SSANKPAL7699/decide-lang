@@ -94,6 +94,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(prog="evaluation.run")
     ap.add_argument("--model", default="llama3.2")
     ap.add_argument("--limit", type=int, default=None, help="use only N cases")
+    ap.add_argument("--tag", default="", help="label for this run")
     args = ap.parse_args()
 
     cases = list(CASES)
@@ -139,10 +140,11 @@ def main() -> None:
     Path("results").mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     safe_name = args.model.replace(":", "_").replace("/", "_")
-    out = Path("results") / f"eval_{safe_name}_{stamp}.json"
+    tag = f"_{args.tag}" if args.tag else ""
+    out = Path("results") / f"eval_{safe_name}{tag}_{stamp}.json"
     out.write_text(
         json.dumps(
-            {"model": args.model, "summaries": summaries, "rows": all_rows}, indent=2
+            {"model": args.model, "decide_file": str(DECIDE_FILE), "tag": args.tag, "summaries": summaries, "rows": all_rows}, indent=2
         )
     )
     print(f"\nsaved {out}")

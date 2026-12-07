@@ -74,6 +74,7 @@ def ollama_llm(model: str = "llama3.2", host: str = "http://localhost:11434"):
             "model": model,
             "messages": [{"role": "user", "content": prompt}],
             "stream": False,
+            "options": {"temperature": 0, "seed": 0},
         }
         if schema is not None:
             body["format"] = schema  # Ollama constrains the output to this schema
